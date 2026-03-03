@@ -1,15 +1,15 @@
 import express from 'express';
-import produtoRoutes from '../src/routes/produtoRoutes.js';
-import bodyParser from 'body-parser';
+import router from './routes/router.routes.js';
+import path from 'path';
 import 'dotenv/config';
 
 const app = express();
-const PORT = process.env.PORT || 8000;
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use('/', router)
 
 
-app.use(bodyParser.text({type:'application/json'}));
-app.use('/', produtoRoutes);
+app.listen(process.env.SERVER_PORT, () => {
+    console.log(`Servido rodando em http://localhost:${process.env.SERVER_PORT}`)
 
-app.listen(PORT, ()=>{
-    console.log(`Sevidor rodando em http://localhost:${PORT}`);
 })
